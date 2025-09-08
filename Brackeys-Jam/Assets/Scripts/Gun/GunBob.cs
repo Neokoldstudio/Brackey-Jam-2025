@@ -87,6 +87,9 @@ public class GunBob : MonoBehaviour
         gunTransform.localRotation *= Quaternion.Euler(0, 0, recoilZRotation);
         gunTransform.localRotation *= Quaternion.Euler(-recoilXRotation, 0, 0);
 
+        if(RecoilActive)
+        StopCoroutine(RecoilCoroutine());
+        
         RecoilActive = true;
         StartCoroutine(RecoilCoroutine());
     }

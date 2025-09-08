@@ -41,6 +41,7 @@ public class Gun : MonoBehaviour
     public Transform muzzlePos;
     public Transform muzzlePosGlue;
     public GameObject gunBobObj;
+    public GameObject hitscanmarker;
     private GunBob gunBob;
 
     private bool shooting, readyToShoot = true;
@@ -75,6 +76,8 @@ public class Gun : MonoBehaviour
     private void Shoot()
     {
         readyToShoot = false;
+
+        gunBob.TriggerRecoil();
 
         Ray ray = fpsCam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
         Vector3 targetPoint = Physics.Raycast(ray, out RaycastHit hit) ? hit.point : ray.GetPoint(75);
@@ -130,6 +133,8 @@ public class Gun : MonoBehaviour
             if (hit.collider.gameObject.TryGetComponent(out Entity entity))
             {
                 entity.GetHit(hitscanDamage);
+                ActivateHitMarker();
+                Invoke("DisactivateHitMarker", 0.15f);
             }
         }
 
@@ -151,6 +156,16 @@ public class Gun : MonoBehaviour
         {
             ReloadHitscan();
         }
+    }
+
+    void ActivateHitMarker()
+    {
+        hitscanmarker.SetActive(true);
+    }
+
+    void DisactivateHitMarker()
+    {
+        hitscanmarker.SetActive(false);
     }
 
     private IEnumerator SpawnTrail(Vector3 start, Vector3 end)
