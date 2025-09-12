@@ -16,6 +16,8 @@ public class AudioManager : MonoBehaviour
     [Range(0, 1)]
     public float sfxVolume = 1;
 
+    public bool mainMenu;
+
     private Bus masterBus;
     private Bus musicBus;
     private Bus ambienceBus;
@@ -51,7 +53,15 @@ public class AudioManager : MonoBehaviour
     private void Start()
     {
         InitiliazeAmbience(FMODEvents.instance.submarineAmbience);
-        InitiliazeMusic(FMODEvents.instance.inGameThemeOST);
+        if (mainMenu)
+        {
+
+            InitiliazeMusic(FMODEvents.instance.mainThemeOST);
+        }
+        else
+        {
+            InitiliazeMusic(FMODEvents.instance.inGameThemeOST);
+        }
     }
 
     private void Update()
@@ -60,14 +70,17 @@ public class AudioManager : MonoBehaviour
         musicBus.setVolume(musicVolume);
         ambienceBus.setVolume(ambienceVolume);
         sfxBus.setVolume(sfxVolume);
-        
-        if (GameManager.Instance.isPlayerUnderwater())
+
+        if (!mainMenu)
         {
-            SetAmbienceState(AmbienceState.IS_SUBMERGED);
-        }
-        else
-        {
-            SetAmbienceState(AmbienceState.NOT_SUBMERGED);
+            if (GameManager.Instance.isPlayerUnderwater())
+            {
+                SetAmbienceState(AmbienceState.IS_SUBMERGED);
+            }
+            else
+            {
+                SetAmbienceState(AmbienceState.NOT_SUBMERGED);
+            }
         }
     }
 

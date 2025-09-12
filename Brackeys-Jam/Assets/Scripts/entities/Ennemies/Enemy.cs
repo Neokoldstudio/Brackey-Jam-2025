@@ -24,6 +24,7 @@ public class Enemy : Entity
     private Vector3 wanderTarget;
     private bool canAttack = true;
     private bool isAttacking = false;
+    private bool hasSeenPlayer = false;
 
     protected override void Awake()
     {
@@ -77,7 +78,7 @@ public class Enemy : Entity
     {
         Vector3 randomDirection = Random.insideUnitSphere * wanderRadius;
         randomDirection += transform.position;
-        wanderTarget = randomDirection;
+        wanderTarget = (hasSeenPlayer) ? player.transform.position : randomDirection;
     }
 
     private void AvoidObstacles(ref Vector3 moveDirection)
@@ -111,7 +112,7 @@ public class Enemy : Entity
 
         AudioManager.instance.PlayOneShot(FMODEvents.instance.enemyDeath, this.transform.position);
 
-        WaterSystem.Instance.DrainWater(10f);
+        WaterSystem.Instance.DrainWater(4f);
 
         GameObject onDeathFx = Instantiate(onDeathEffect, transform.position, Quaternion.identity);
 
@@ -131,6 +132,7 @@ public class Enemy : Entity
 
     private IEnumerator AttackPlayer()
     {
+        hasSeenPlayer = true;
         canAttack = false;
         isAttacking = true;
         // Attack logic (e.g., instantiate bullet, play animation, etc.)
@@ -143,9 +145,9 @@ public class Enemy : Entity
         {
             bulletRb.AddForce(direction * shootForce, ForceMode.Impulse);
         }
+        isAttacking = false;
         yield return new WaitForSeconds(attackCooldown);
         canAttack = true;
-        isAttacking = false;
     }
 
     private void OnCollisionEnter(Collision collision)

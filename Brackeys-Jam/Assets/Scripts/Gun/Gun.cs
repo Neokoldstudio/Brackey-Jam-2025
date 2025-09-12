@@ -42,6 +42,7 @@ public class Gun : MonoBehaviour
     public Transform muzzlePosGlue;
     public GameObject gunBobObj;
     public GameObject hitscanmarker;
+    public Animator gunAnim;
     private GunBob gunBob;
 
     private bool shooting, readyToShoot = true;
@@ -117,6 +118,8 @@ public class Gun : MonoBehaviour
     private void FireHitscan()
     {
         gunBob.TriggerRecoil();
+        gunAnim.ResetTrigger("fire");
+        gunAnim.SetTrigger("fire");
 
         hitscanReadyToShoot = false;
         hitscanBulletsLeft--;

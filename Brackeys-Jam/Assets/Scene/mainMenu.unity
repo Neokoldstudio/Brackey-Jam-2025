@@ -426,6 +426,155 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   entries: []
+--- !u!114 &44914405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44914403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04aae8d3ce699d54a9a12bfff1ca4ad0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  masterVolume: 0.209
+  musicVolume: 0.748
+  ambienceVolume: 0.558
+  sfxVolume: 0.811
+  mainMenu: 1
+  currentFootstepState: 0
+--- !u!114 &44914406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44914403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3743ec918b8161d41aeffd1ac1441f7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <submarineAmbience>k__BackingField:
+    Guid:
+      Data1: 1938198109
+      Data2: 1163338889
+      Data3: -1517043288
+      Data4: -1452060142
+    Path: event:/Ambience/Ambience
+  <mainThemeOST>k__BackingField:
+    Guid:
+      Data1: -1448500712
+      Data2: 1329259340
+      Data3: -455163205
+      Data4: 1241386459
+    Path: event:/Music/Main Theme
+  <inGameThemeOST>k__BackingField:
+    Guid:
+      Data1: 886651826
+      Data2: 1148709826
+      Data3: -1696045679
+      Data4: -2113819979
+    Path: event:/Music/Ingame Theme
+  <playerFootstepsDry>k__BackingField:
+    Guid:
+      Data1: -454744193
+      Data2: 1236996075
+      Data3: -1032699741
+      Data4: 1715105108
+    Path: event:/SFX/Player/PlayerFootstepsDry
+  <playerFootstepsWet>k__BackingField:
+    Guid:
+      Data1: -1240093960
+      Data2: 1081147783
+      Data3: -802260833
+      Data4: -720896334
+    Path: event:/SFX/Player/PlayerFootstepsWet
+  <playerJump>k__BackingField:
+    Guid:
+      Data1: -1006031816
+      Data2: 1087653736
+      Data3: -1374569847
+      Data4: -1673259591
+    Path: event:/SFX/Player/Jumps/Jump
+  <playerJumpLand>k__BackingField:
+    Guid:
+      Data1: 2013516057
+      Data2: 1199686729
+      Data3: -814588797
+      Data4: -462154579
+    Path: event:/SFX/Player/Jumps/PlayerJumpLand
+  <playerDolphinJump>k__BackingField:
+    Guid:
+      Data1: -1209216236
+      Data2: 1317606596
+      Data3: -848397689
+      Data4: -666973762
+    Path: event:/SFX/Player/Jumps/DolphinJump
+  <playerJumpInWater>k__BackingField:
+    Guid:
+      Data1: -10741141
+      Data2: 1186636320
+      Data3: 1050403464
+      Data4: -563113167
+    Path: event:/SFX/Player/Jumps/JumpInWater
+  <playerJumpOnGoo>k__BackingField:
+    Guid:
+      Data1: -1855988406
+      Data2: 1234633375
+      Data3: -1486059357
+      Data4: 1666433056
+    Path: event:/SFX/Player/Jumps/PlayerJumpOnGlue
+  <playerHit>k__BackingField:
+    Guid:
+      Data1: 1087034815
+      Data2: 1298997895
+      Data3: 1032725418
+      Data4: 556245978
+    Path: event:/SFX/Player/PlayerHit
+  <enemyHit>k__BackingField:
+    Guid:
+      Data1: -1727069894
+      Data2: 1114856161
+      Data3: -1512494662
+      Data4: 1703166321
+    Path: event:/SFX/Enemy/Enemy Hit
+  <enemyVC>k__BackingField:
+    Guid:
+      Data1: 2059874743
+      Data2: 1114674989
+      Data3: 320470686
+      Data4: 855086044
+    Path: event:/SFX/Enemy/Enemy VC
+  <enemyDeath>k__BackingField:
+    Guid:
+      Data1: 1228301168
+      Data2: 1171128439
+      Data3: -618836295
+      Data4: 935594307
+    Path: event:/SFX/Enemy/Enemy Death
+  <nailGunShot>k__BackingField:
+    Guid:
+      Data1: -1338287583
+      Data2: 1296491635
+      Data3: 1154273191
+      Data4: 320626078
+    Path: event:/SFX/Gun/NailGunShot
+  <glueGunShot>k__BackingField:
+    Guid:
+      Data1: -944841927
+      Data2: 1235352319
+      Data3: 1825426833
+      Data4: 2051067850
+    Path: event:/SFX/Gun/GlueGunShot
+  <glueGunHit>k__BackingField:
+    Guid:
+      Data1: -1104414964
+      Data2: 1129406220
+      Data3: 1031491507
+      Data4: -1505960991
+    Path: event:/SFX/Gun/GlueGunHit
 --- !u!1 &47010094
 GameObject:
   m_ObjectHideFlags: 0
@@ -11217,6 +11366,14 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 44914404}
+    - targetCorrespondingSourceObject: {fileID: 352915704992195996, guid: 0a68be1bd13d8694e8d8fe85574ac075,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 44914405}
+    - targetCorrespondingSourceObject: {fileID: 352915704992195996, guid: 0a68be1bd13d8694e8d8fe85574ac075,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 44914406}
     - targetCorrespondingSourceObject: {fileID: 352696004450694496, guid: 0a68be1bd13d8694e8d8fe85574ac075,
         type: 3}
       insertIndex: -1

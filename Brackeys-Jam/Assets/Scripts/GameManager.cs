@@ -69,10 +69,16 @@ public class GameManager : MonoBehaviour
 
         int randomIndex = Random.Range(0, holeSpawners.Count);
         HoleSpawner spawner = holeSpawners[randomIndex];
+        int triesIndex = 0;
         while (spawner.SpawnHole() == false)
         {
             randomIndex = Random.Range(0, holeSpawners.Count);
             spawner = holeSpawners[randomIndex];
+            triesIndex++;
+            if(triesIndex == holeSpawners.Count)
+            {
+                return;
+            }
         }
     }
 

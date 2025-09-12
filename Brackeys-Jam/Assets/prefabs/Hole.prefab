@@ -263,7 +263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Slime: {fileID: 8130476472027760955}
-  shrinkSpeed: 1
+  shrinkSpeed: 0.5
 --- !u!135 &768365530016750114
 SphereCollider:
   m_ObjectHideFlags: 0

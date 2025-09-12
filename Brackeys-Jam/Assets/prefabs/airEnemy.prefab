@@ -4933,19 +4933,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   speed: 10
-  wanderRadius: 5
-  obstacleAvoidanceDistance: 3
+  wanderRadius: 7
+  obstacleAvoidanceDistance: 2
   attackRange: 30
-  attackCooldown: 2
+  attackCooldown: 3
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 275
+    m_Bits: 787
   playerMask:
     serializedVersion: 2
     m_Bits: 128
   bulletPrefab: {fileID: 4310937640146150219, guid: c3a3169c432d08f4ba16cba5b30b96b2,
     type: 3}
-  shootForce: 40
+  shootForce: 35
   gluedEnemy: {fileID: 8294891337387497349, guid: 51739628b2173ad4482045340b79cd24,
     type: 3}
   onDeathEffect: {fileID: 469165617572294056, guid: 3789d32d075d66f44b15b7e51b849a71,
