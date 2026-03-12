@@ -39,7 +39,8 @@ namespace KinematicCharacterController.Walkthrough.SwimmingState
         public float MaxStableDenivelationAngle = 180f;
 
         [Header("Air Movement")]
-        public float MaxAirMoveSpeed = 10f;
+        public float MaxAirMoveSpeed = 5f;
+        public float MaxAirSpeed = 2f;
         public float AirAccelerationSpeed = 5f;
         public float Drag = 0.1f;
 
@@ -321,6 +322,47 @@ namespace KinematicCharacterController.Walkthrough.SwimmingState
                             // Drag
                             currentVelocity *= (1f / (1f + (Drag * deltaTime)));
                         }
+
+                        //else
+                        //{
+                        //    if (_moveInputVector.sqrMagnitude > 0f)
+                        //    {
+                        //        // Desired move direction
+                        //        Vector3 wishdir = _moveInputVector.normalized;
+                        //        float wishspeed = _moveInputVector.magnitude * MaxAirMoveSpeed;
+
+                        //        // Prevent climbing on unstable slopes
+                        //        if (Motor.GroundingStatus.FoundAnyGround)
+                        //        {
+                        //            Vector3 perpObstructionNormal = Vector3.Cross(
+                        //                Vector3.Cross(Motor.CharacterUp, Motor.GroundingStatus.GroundNormal),
+                        //                Motor.CharacterUp
+                        //            ).normalized;
+
+                        //            wishdir = Vector3.ProjectOnPlane(wishdir, perpObstructionNormal).normalized;
+                        //        }
+
+                        //        // Clamp wishspeed
+                        //        if (wishspeed > MaxAirSpeed)
+                        //            wishspeed = MaxAirSpeed;
+
+                        //        // Quake-style air acceleration
+                        //        float currentspeed = Vector3.Dot(currentVelocity, wishdir);
+                        //        float addspeed = wishspeed - currentspeed;
+
+                        //        if (addspeed > 0f)
+                        //        {
+                        //            float accelspeed = AirAccelerationSpeed * deltaTime * wishspeed;
+                        //            if (accelspeed > addspeed)
+                        //                accelspeed = addspeed;
+
+                        //            currentVelocity += wishdir * accelspeed;
+                        //        }
+                        //    }
+
+                        //    // Gravity
+                        //    currentVelocity += Gravity * deltaTime;
+                        //}
 
                         // Handle jumping
                         {

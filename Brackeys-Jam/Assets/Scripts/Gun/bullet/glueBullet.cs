@@ -51,7 +51,7 @@ public class glueBullet : MonoBehaviour
                 {
                     //Destroy(this.GetComponent<Rigidbody>());
                     //place glue bullet at intersection point
-                    _Rigidbody.velocity = Vector3.zero;
+                    _Rigidbody.linearVelocity = Vector3.zero;
                     _Rigidbody.isKinematic = true;
                     this.transform.position = collision.GetContact(0).point;
                     //bullet normal lign up with surface normal to orient the model correctly
@@ -65,7 +65,7 @@ public class glueBullet : MonoBehaviour
                 }
                 if (collision.gameObject.CompareTag("bullet"))
                 {
-                    _Rigidbody.AddForce(Bounce(_Rigidbody.velocity.normalized, collision.gameObject.transform.up), ForceMode.Impulse);
+                    _Rigidbody.AddForce(Bounce(_Rigidbody.linearVelocity.normalized, collision.gameObject.transform.up), ForceMode.Impulse);
                     _Rigidbody.useGravity = true;
                 }
                 if (collision.gameObject.CompareTag("hole"))
@@ -85,7 +85,7 @@ public class glueBullet : MonoBehaviour
                 }
                 if (collision.gameObject.CompareTag("water"))
                 { 
-                    _Rigidbody.velocity = _Rigidbody.velocity.normalized * 10f;
+                    _Rigidbody.linearVelocity = _Rigidbody.linearVelocity.normalized * 10f;
                 }
                 break;
 

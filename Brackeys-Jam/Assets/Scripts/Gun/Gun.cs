@@ -51,6 +51,7 @@ public class Gun : MonoBehaviour
     {
         hitscanBulletsLeft = hitscanMagazineSize;
         gunBob = gunBobObj.GetComponent<GunBob>();
+        DisactivateHitMarker();
     }
 
     private void Update()
